@@ -21,6 +21,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard":  "Dashboard",
   "/analytics":  "Analytics",
   "/habits":     "Habits",
+  "/notes":      "Notes",
   "/capture":    "Add from anywhere",
   "/settings":   "Settings",
 };

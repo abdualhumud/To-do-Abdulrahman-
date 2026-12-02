@@ -79,6 +79,17 @@ export const HabitSchema = z
   })
   .passthrough();
 
+export const NoteSchema = z
+  .object({
+    id: z.string(),
+    body: z.string(),
+    pinned: z.boolean().optional(),
+    color: z.string().nullable().optional(),
+    created_at: z.string().optional(),
+    updated_at: z.string().optional(),
+  })
+  .passthrough();
+
 export const CompletionSchema = z
   .object({
     id: z.string(),
@@ -150,18 +161,20 @@ const K = {
   tags: "tf_tags",
   habits: "tf_habits",
   completions: "tf_habit_completions",
+  notes: "tf_notes",
   telegram: "tf_telegram",
   prefs: "tf_prefs",
   sync: "tf_sync",
   legacySessionKey: "tf_enc_key", // v1 stored the AES key in sessionStorage (lost on tab close)
 } as const;
 
-const DATA_KEYS: string[] = [K.user, K.tasks, K.tags, K.habits, K.completions, K.telegram, K.prefs, K.sync];
+const DATA_KEYS: string[] = [K.user, K.tasks, K.tags, K.habits, K.completions, K.notes, K.telegram, K.prefs, K.sync];
 const ARRAY_SCHEMAS: Record<string, z.ZodType> = {
   [K.tasks]: TaskSchema,
   [K.tags]: TagSchema,
   [K.habits]: HabitSchema,
   [K.completions]: CompletionSchema,
+  [K.notes]: NoteSchema,
 };
 
 const ENC_V1 = "enc:v1:";
@@ -497,3 +510,4 @@ export const localTasks = arrayStore(K.tasks);
 export const localTags = arrayStore(K.tags);
 export const localHabits = arrayStore(K.habits);
 export const localCompletions = arrayStore(K.completions);
+export const localNotes = arrayStore(K.notes);

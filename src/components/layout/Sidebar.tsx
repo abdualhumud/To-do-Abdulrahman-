@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTaskStore } from "@/store/useTaskStore";
 import {
   CheckCircle, LayoutDashboard, BarChart2,
-  Flame, Settings, Zap,
+  Flame, Settings, Zap, NotebookPen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isOverdue, isDueToday } from "@/lib/utils";
@@ -14,8 +14,9 @@ import { useT } from "@/lib/i18n";
 const navItems = [
   { href: "/dashboard",  label: "Dashboard",  icon: LayoutDashboard },
   { href: "/analytics",  label: "Analytics",  icon: BarChart2 },
+  { href: "/notes",      label: "Notes",       icon: NotebookPen },
   { href: "/habits",     label: "Habits",      icon: Flame },
-  { href: "/capture",    label: "Capture",     icon: Zap },
+  { href: "/capture",    label: "Capture",     icon: Zap, desktopOnly: true },
   { href: "/settings",   label: "Settings",    icon: Settings },
 ];
 
@@ -108,7 +109,7 @@ export function Sidebar() {
       {/* Mobile Bottom Nav */}
       <nav aria-label={t("Main navigation")} className="md:hidden fixed bottom-0 inset-x-0 z-50 glass border-t border-base pb-[env(safe-area-inset-bottom)]">
         <div className="flex">
-          {navItems.map((item) => {
+          {navItems.filter((item) => !item.desktopOnly).map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
             const showBadge = item.href === "/dashboard" && urgentCount > 0;

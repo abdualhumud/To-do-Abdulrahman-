@@ -1,7 +1,7 @@
 import { test, before, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readEnv } from "../../telegram-bot/lib/infra.ts";
-import { MAX_PULL, MAX_PUSH, handleSync, sha256Hex } from "../../telegram-bot/lib/sync.ts";
+import { MAX_PULL, MAX_PUSH, MAX_RECORD_CHARS, handleSync, sha256Hex } from "../../telegram-bot/lib/sync.ts";
 import { FakeRedis } from "./helpers/fakes.ts";
 
 const env = readEnv({
@@ -110,7 +110,7 @@ test("last-writer-wins per item: older and equal versions are rejected, newer on
 
 test("malformed records are ignored, not fatal", async () => {
   await make();
-  const big = "x".repeat(24_001);
+  const big = "x".repeat(MAX_RECORD_CHARS + 1);
   const r = await exchange("devA", 0, [
     rec("task:ok", 5, "devA"),
     rec("evil:key", 5, "devA"),

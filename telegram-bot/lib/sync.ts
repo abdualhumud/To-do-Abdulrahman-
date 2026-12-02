@@ -16,13 +16,13 @@ import { type Env, type Result, isLinkedKey, json, limited, limitedByIp, missing
 
 const VAULT_RE = /^[A-Za-z0-9_-]{22}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
-const ITEM_KEY_RE = /^(task|tag|habit|completion):[A-Za-z0-9_-]{1,64}$/;
+const ITEM_KEY_RE = /^(task|tag|habit|completion|note):[A-Za-z0-9_-]{1,64}$/;
 const DEVICE_RE = /^[A-Za-z0-9]{4,32}$/;
 const LOOKUP_RE = /^[0-9a-f]{64}$/;
 
 export { compareStamps, sha256Hex };
 
-export const MAX_RECORD_CHARS = 16_000;
+export const MAX_RECORD_CHARS = 48_000; // a 10 000-character Arabic note is ~27 000 characters once encrypted
 export const MAX_PUSH = 200;
 export const MAX_PULL = 300;
 export const MAX_ITEMS = 5_000;

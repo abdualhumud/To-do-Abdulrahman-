@@ -129,9 +129,28 @@ const syncNow = async (page) => {
   await title(Bd.page, "Water the plants").waitFor();
   check("a deletion on A removes the task on B", (await title(Bd.page, "Buy secret milk").count()) === 0);
 
+  // ── notes sync too (Arabic + English), edits flow back ───────────────────
+  await A.page.goto(BASE + "/notes/");
+  await A.page.getByRole("button", { name: /New note/ }).click();
+  await A.page.locator("textarea").fill("Secret journal\nمذكرات سرية");
+  await A.page.waitForTimeout(1800);
+  await syncNow(A.page);
+  await syncNow(Bd.page);
+  await Bd.page.goto(BASE + "/notes/");
+  await Bd.page.getByText("Secret journal").first().waitFor({ timeout: 10000 });
+  check("a note written on A appears on B", true);
+  await Bd.page.getByText("Secret journal").first().click();
+  await Bd.page.locator("textarea").fill("Secret journal\nمذكرات سرية\nedited on B");
+  await Bd.page.waitForTimeout(1800);
+  await syncNow(Bd.page);
+  await syncNow(A.page);
+  await A.page.goto(BASE + "/notes/");
+  await A.page.getByText("Secret journal").first().click();
+  check("an edit on B reaches A", (await A.page.locator("textarea").inputValue()).includes("edited on B"));
+
   // ── privacy: the server never saw plaintext ──────────────────────────────
   const blob = seen.map((s) => s.body).join("\n");
-  check("requests carry ciphertext only (no task titles)", !/milk|plants|Water|Phone|Laptop/i.test(blob));
+  check("requests carry ciphertext only (no task titles)", !/milk|plants|Water|Phone|Laptop|journal|مذكرات/i.test(blob));
   check("the vault key never left a device", !/"key":"[A-Za-z0-9_-]{43}"/.test(blob));
 
   // ── restart: state persists and nothing is re-uploaded ───────────────────

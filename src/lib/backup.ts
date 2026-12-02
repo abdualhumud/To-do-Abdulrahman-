@@ -3,10 +3,12 @@ import { tr } from "@/lib/i18n";
 import {
   CompletionSchema,
   HabitSchema,
+  NoteSchema,
   TagSchema,
   TaskSchema,
   localCompletions,
   localHabits,
+  localNotes,
   localTags,
   localTasks,
   type AnyArray,
@@ -21,9 +23,11 @@ export interface BackupFile {
   tags: AnyArray;
   habits: AnyArray;
   completions: AnyArray;
+  notes?: AnyArray;
 }
 
 export interface ImportSummary {
+  notes: number;
   tasks: number;
   tags: number;
   habits: number;
@@ -41,6 +45,7 @@ export function buildBackup(): BackupFile {
     tags: localTags.get(),
     habits: localHabits.get(),
     completions: localCompletions.get(),
+    notes: localNotes.get(),
   };
 }
 
@@ -95,6 +100,8 @@ export function importBackup(json: unknown): ImportSummary {
   if (tasks.added) localTasks.set(tasks.merged);
   if (tags.added) localTags.set(tags.merged);
   if (habits.added) localHabits.set(habits.merged);
+  const notes = mergeById(localNotes.get(), file.notes, NoteSchema, skipped);
+  if (notes.added) localNotes.set(notes.merged);
   if (completions.added) localCompletions.set(completions.merged);
 
   return {
@@ -102,6 +109,7 @@ export function importBackup(json: unknown): ImportSummary {
     tags: tags.added,
     habits: habits.added,
     completions: completions.added,
+    notes: notes.added,
     skipped: skipped.n,
   };
 }

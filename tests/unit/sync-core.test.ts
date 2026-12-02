@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { applyRemote, commitPush, diffLocal, isClean, signature, type LocalData, type SyncMeta, type Remote } from "../../src/lib/sync-core";
 
-const empty = (): LocalData => ({ tasks: [], tags: [], habits: [], completions: [] });
+const empty = (): LocalData => ({ tasks: [], tags: [], habits: [], completions: [], notes: [] });
 const meta = (dev: string): SyncMeta => ({ dev, clock: 0, cursor: 0, known: {} });
 const ok = () => true;
 

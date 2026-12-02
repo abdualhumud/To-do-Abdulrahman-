@@ -232,6 +232,13 @@ Opt-in (Settings → Sync across devices). Needs the bot server (Worker/Vercel);
   web manifest + apple-touch-icon so "Add to Home Screen" opens full screen. Check with a 390px iPhone-UA screenshot in both languages.
 - Not translated: Telegram bot replies (server side) and server-provided error text.
 
+## Notes (`/notes`, `src/lib/notes.ts`, `components/notes/NoteEditor.tsx`)
+Apple-Notes-style pages: one text body per note (first line = title), pin, colour, search, ≤10 000 chars. Stored in `tf_notes`
+(`localNotes`, `NoteSchema`), synced as `note:<id>` records like tasks (so `Kind`/`LocalData.notes`/server `ITEM_KEY_RE`/backup all know it;
+adding a new synced kind means touching all of them). The editor keeps keystrokes in a local draft saved 500 ms after a pause and
+flushed on blur/unmount; stored text (incl. another device's edit) is shown whenever there is no draft. Empty notes are dropped when you
+leave them. Server record cap is 48 000 chars because Arabic text is ~2.7× bigger once encrypted + base64.
+
 ## Backup
 
 Settings → Export/Import (`src/lib/backup.ts`): JSON with tasks/tags/habits/completions

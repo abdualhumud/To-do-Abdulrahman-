@@ -9,12 +9,14 @@ import { z } from "zod";
 import { tr } from "@/lib/i18n";
 import {
   CompletionSchema,
+  NoteSchema,
   HabitSchema,
   TagSchema,
   TaskSchema,
   flushLocalStore,
   hydrateLocalStore,
   localCompletions,
+  localNotes,
   localHabits,
   localSync,
   localTags,
@@ -73,10 +75,10 @@ async function call<T>(base: string, op: string, method: string, body?: unknown,
 
 // ─── Local data bridge ────────────────────────────────────────────────────────
 
-const VALIDATORS: Record<Kind, z.ZodType> = { task: TaskSchema, tag: TagSchema, habit: HabitSchema, completion: CompletionSchema };
+const VALIDATORS: Record<Kind, z.ZodType> = { task: TaskSchema, tag: TagSchema, habit: HabitSchema, completion: CompletionSchema, note: NoteSchema };
 
 function readData(): LocalData {
-  return { tasks: localTasks.get(), tags: localTags.get(), habits: localHabits.get(), completions: localCompletions.get() };
+  return { tasks: localTasks.get(), tags: localTags.get(), habits: localHabits.get(), completions: localCompletions.get(), notes: localNotes.get() };
 }
 
 function writeData(d: LocalData): void {
@@ -84,6 +86,7 @@ function writeData(d: LocalData): void {
   localTags.set(d.tags);
   localHabits.set(d.habits);
   localCompletions.set(d.completions);
+  localNotes.set(d.notes);
 }
 
 function metaOf(s: LocalSync): SyncMeta {

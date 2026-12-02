@@ -11,8 +11,8 @@
 
 import { compareStamps, type Stamp } from "../../telegram-bot/lib/sync-shared";
 
-export type Kind = "task" | "tag" | "habit" | "completion";
-export const KINDS: Kind[] = ["task", "tag", "habit", "completion"];
+export type Kind = "task" | "tag" | "habit" | "completion" | "note";
+export const KINDS: Kind[] = ["task", "tag", "habit", "completion", "note"];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Item = Record<string, any>;
@@ -22,6 +22,7 @@ export interface LocalData {
   tags: Item[];
   habits: Item[];
   completions: Item[];
+  notes: Item[];
 }
 
 export interface Known extends Stamp {
@@ -52,7 +53,7 @@ export interface Remote extends Stamp {
   payload: Item;
 }
 
-const FIELD: Record<Kind, keyof LocalData> = { task: "tasks", tag: "tags", habit: "habits", completion: "completions" };
+const FIELD: Record<Kind, keyof LocalData> = { task: "tasks", tag: "tags", habit: "habits", completion: "completions", note: "notes" };
 export const kindOfKey = (key: string): Kind => key.slice(0, key.indexOf(":")) as Kind;
 export const idOfKey = (key: string): string => key.slice(key.indexOf(":") + 1);
 
@@ -147,7 +148,7 @@ export function applyRemote(
   remote: Remote[],
   opts: { userId: string; validate: (kind: Kind, item: Item) => boolean },
 ): ApplyResult {
-  const next: LocalData = { tasks: [...data.tasks], tags: [...data.tags], habits: [...data.habits], completions: [...data.completions] };
+  const next: LocalData = { tasks: [...data.tasks], tags: [...data.tags], habits: [...data.habits], completions: [...data.completions], notes: [...data.notes] };
   let applied = 0;
   for (const r of [...remote].sort((a, b) => compareStamps(a, b))) {
     observe(meta, r.u);
@@ -170,7 +171,7 @@ export function applyRemote(
     }
     const item: Item = { ...r.payload, id };
     if (!opts.validate(kind, item)) continue; // never let a malformed record corrupt local data
-    if (kind === "task" || kind === "tag" || kind === "habit" || kind === "completion") item.user_id = opts.userId;
+    item.user_id = opts.userId;
     if (idx >= 0) list[idx] = item;
     else list.push(item);
     meta.known[r.key] = { sig: signature(item), u: r.u, dev: r.dev };

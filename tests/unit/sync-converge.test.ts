@@ -18,7 +18,7 @@ before(() => {
 beforeEach(() => redis.clear());
 
 class Device {
-  data: LocalData = { tasks: [], tags: [], habits: [], completions: [] };
+  data: LocalData = { tasks: [], tags: [], habits: [], completions: [], notes: [] };
   meta: SyncMeta = { dev: newDeviceId(), clock: 0, cursor: 0, known: {} };
   t = 1_000_000;
   constructor(public secrets: ReturnType<typeof newVaultSecrets>, public user: string) {}
@@ -129,4 +129,27 @@ test("end to end pairing through the server is single use", async () => {
   const first = await handleSync(env, "POST", {}, { op: "join" }, { lookup: await pairLookup(code) });
   assert.equal(first.status, 200);
   assert.equal((await handleSync(env, "POST", {}, { op: "join" }, { lookup: await pairLookup(code) })).status, 404);
+});
+
+test("notes sync both ways, including Arabic text and deletion", async () => {
+  const [a, b] = await twoDevices();
+  const note = { id: "n1", body: "مرحبا\nملاحظة تجريبية", pinned: true, color: "#22c55e", created_at: "2026-12-02T10:00:00Z", updated_at: "2026-12-02T10:00:00Z" };
+  a.data = { ...a.data, notes: [{ ...note, user_id: "user-A" }] };
+  await a.sync();
+  await b.sync();
+  assert.equal(b.data.notes.length, 1);
+  assert.equal(b.data.notes[0].body, note.body);
+  assert.equal(b.data.notes[0].user_id, "user-B");
+
+  b.t += 10;
+  b.data = { ...b.data, notes: b.data.notes.map((n) => ({ ...n, body: n.body + "\nمن الجهاز الثاني" })) };
+  await b.sync();
+  await a.sync();
+  assert.match(a.data.notes[0].body, /من الجهاز الثاني/);
+
+  a.t += 10;
+  a.data = { ...a.data, notes: [] };
+  await a.sync();
+  await b.sync();
+  assert.equal(b.data.notes.length, 0);
 });
