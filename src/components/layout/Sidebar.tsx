@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTaskStore } from "@/store/useTaskStore";
 import {
   CheckCircle, LayoutDashboard, BarChart2,
-  Flame, Settings, Zap, NotebookPen,
+  Flame, Settings, Zap, NotebookPen, CalendarDays,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isOverdue, isDueToday } from "@/lib/utils";
@@ -13,7 +13,8 @@ import { useT } from "@/lib/i18n";
 
 const navItems = [
   { href: "/dashboard",  label: "Dashboard",  icon: LayoutDashboard },
-  { href: "/analytics",  label: "Analytics",  icon: BarChart2 },
+  { href: "/calendar",   label: "Calendar",   icon: CalendarDays },
+  { href: "/analytics",  label: "Analytics",  icon: BarChart2, desktopOnly: true },
   { href: "/notes",      label: "Notes",       icon: NotebookPen },
   { href: "/habits",     label: "Habits",      icon: Flame },
   { href: "/capture",    label: "Capture",     icon: Zap, desktopOnly: true },

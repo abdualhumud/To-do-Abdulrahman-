@@ -22,9 +22,9 @@ export const MAX_TASKS_PER_BATCH = 100;
 
 const CATEGORIES: Record<string, Category> = {
   work: "work", personal: "personal", health: "health", learning: "learning",
-  finance: "finance", social: "social", other: "other",
+  finance: "finance", social: "social", clearance: "clearance", other: "other",
   "عمل": "work", "شغل": "work", "شخصي": "personal", "صحة": "health", "تعلم": "learning",
-  "دراسة": "learning", "مالية": "finance", "مال": "finance", "اجتماعي": "social",
+  "دراسة": "learning", "مالية": "finance", "مال": "finance", "اجتماعي": "social", "فسح": "clearance", "فسحة": "clearance", "الفسح": "clearance", "تخليص": "clearance",
   "أخرى": "other", "اخرى": "other",
 };
 

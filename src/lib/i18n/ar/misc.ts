@@ -59,5 +59,15 @@ const ar: Record<string, string> = {
   "Limit reached": "بلغت الحد الأقصى",
   "Add tasks from anywhere": "أضف المهام من أي مكان",
   "Shortcuts, Siri, Notes and Telegram guides": "أدلة الاختصارات وSiri والملاحظات وتيليجرام",
+  "1 task": "مهمة واحدة",
+  "{n} tasks": "{n} مهام",
+  Calendar: "التقويم",
+  Today: "اليوم",
+  "Previous month": "الشهر السابق",
+  "Next month": "الشهر التالي",
+  "Tasks of the selected day": "مهام اليوم المحدد",
+  "No tasks": "لا توجد مهام",
+  "Nothing planned for this day. Tap New Task to add one.": "لا شيء مخطط لهذا اليوم. اضغط «مهمة جديدة» لإضافة مهمة.",
+  "Charts of your progress": "رسوم بيانية لتقدمك",
 };
 export default ar;

@@ -4,7 +4,7 @@ export type { Repeat };
 export type ReminderChannel = "telegram" | "email" | "push" | "inapp";
 export type Priority = "low" | "medium" | "high" | "urgent";
 export type TaskStatus = "pending" | "in_progress" | "completed" | "cancelled";
-export type Category = "work" | "personal" | "health" | "learning" | "finance" | "social" | "other";
+export type Category = "work" | "personal" | "health" | "learning" | "finance" | "social" | "clearance" | "other";
 
 export interface Tag {
   id: string;

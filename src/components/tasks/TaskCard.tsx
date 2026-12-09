@@ -17,7 +17,7 @@ import { REPEAT_LABELS } from "../../../telegram-bot/lib/recurrence";
 
 const CATEGORY_LABELS: Record<string, string> = {
   work: "Work", personal: "Personal", health: "Health", learning: "Learning",
-  finance: "Finance", social: "Social", other: "Other",
+  finance: "Finance", social: "Social", clearance: "Clearance", other: "Other",
 };
 
 const PRIORITY_CONFIG = {
@@ -29,7 +29,7 @@ const PRIORITY_CONFIG = {
 
 const CATEGORY_EMOJI: Record<string, string> = {
   work: "💼", personal: "👤", health: "💪", learning: "📚",
-  finance: "💰", social: "🤝", other: "📌",
+  finance: "💰", social: "🤝", clearance: "🛂", other: "📌",
 };
 
 interface TaskCardProps {

@@ -9,7 +9,7 @@ import { TelegramCard } from "@/components/settings/TelegramCard";
 import { BackupCard } from "@/components/settings/BackupCard";
 import { RemindersCard } from "@/components/settings/RemindersCard";
 import Link from "next/link";
-import { Settings, Sun, Moon, Monitor, User, Zap } from "lucide-react";
+import { Settings, Sun, Moon, Monitor, User, Zap, BarChart2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
 import { useT } from "@/lib/i18n";
@@ -119,6 +119,14 @@ export default function SettingsPage() {
         <div className="min-w-0">
           <p className="font-semibold text-base-fg text-sm">{t("Add tasks from anywhere")}</p>
           <p className="text-xs text-secondary-fg">{t("Shortcuts, Siri, Notes and Telegram guides")}</p>
+        </div>
+      </Link>
+
+      <Link href="/analytics/" className="card p-4 flex items-center gap-3 hover:bg-secondary transition-colors min-h-[56px] md:hidden">
+        <BarChart2 className="w-5 h-5 text-primary flex-shrink-0" />
+        <div className="min-w-0">
+          <p className="font-semibold text-base-fg text-sm">{t("Analytics")}</p>
+          <p className="text-xs text-secondary-fg">{t("Charts of your progress")}</p>
         </div>
       </Link>
 

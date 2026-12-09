@@ -9,7 +9,7 @@ import { useT } from "@/lib/i18n";
 const PRIORITY_LABELS: Record<string, string> = { low: "Low", medium: "Medium", high: "High", urgent: "Urgent" };
 const CATEGORY_LABELS: Record<string, string> = {
   work: "Work", personal: "Personal", health: "Health", learning: "Learning",
-  finance: "Finance", social: "Social", other: "Other",
+  finance: "Finance", social: "Social", clearance: "Clearance", other: "Other",
 };
 
 export function TaskPreviewChips({ task }: { task: ParsedTask }) {

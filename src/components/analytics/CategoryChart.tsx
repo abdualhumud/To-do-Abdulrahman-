@@ -12,7 +12,7 @@ import {
 } from "recharts";
 import { useT } from "@/lib/i18n";
 
-const COLORS = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"];
+const COLORS = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#84cc16"];
 const CATEGORY_LABELS: Record<string, string> = {
   work: "Work",
   personal: "Personal",
@@ -20,9 +20,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   learning: "Learning",
   finance: "Finance",
   social: "Social",
+  clearance: "Clearance",
   other: "Other",
 };
-const CATEGORIES = ["work", "personal", "health", "learning", "finance", "social", "other"];
+const CATEGORIES = ["work", "personal", "health", "learning", "finance", "social", "clearance", "other"];
 
 export function CategoryChart() {
   const t = useT();

@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n";
 
 const STATUS_OPTIONS   = ["all", "pending", "in_progress", "completed", "cancelled"];
 const PRIORITY_OPTIONS = ["all", "urgent", "high", "medium", "low"];
-const CATEGORY_OPTIONS = ["all", "work", "personal", "health", "learning", "finance", "social", "other"];
+const CATEGORY_OPTIONS = ["all", "work", "personal", "health", "learning", "finance", "social", "clearance", "other"];
 
 const STATUS_LABEL: Record<string, string> = {
   all: "All", pending: "Pending", in_progress: "In Progress",
@@ -21,7 +21,7 @@ const PRIORITY_LABEL: Record<string, string> = {
 const CATEGORY_LABEL: Record<string, string> = {
   all: "All Categories", work: "💼 Work", personal: "👤 Personal",
   health: "💪 Health", learning: "📚 Learning", finance: "💰 Finance",
-  social: "🤝 Social", other: "📌 Other",
+  social: "🤝 Social", clearance: "🛂 Clearance", other: "📌 Other",
 };
 
 function FilterSelect({

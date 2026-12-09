@@ -99,3 +99,9 @@ test("dates are local calendar days, never UTC", () => {
   assert.equal(formatLocalDate(new Date(2026, 10, 17, 0, 30)), "2026-11-17");
   assert.equal(formatLocalDate(new Date(2026, 10, 17, 23, 59)), "2026-11-17");
 });
+
+test("the Clearance (فسح) category is understood in English and Arabic", () => {
+  for (const word of ["clearance", "Clearance", "فسح", "فسحة", "تخليص"]) assert.equal(parseCategory(word), "clearance", word);
+  assert.equal(parseTaskLine("Renew permit #clearance")?.category, "clearance");
+  assert.equal(parseTaskLine("تخليص الشحنة #فسح")?.category, "clearance");
+});

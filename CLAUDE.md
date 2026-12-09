@@ -239,6 +239,13 @@ adding a new synced kind means touching all of them). The editor keeps keystroke
 flushed on blur/unmount; stored text (incl. another device's edit) is shown whenever there is no draft. Empty notes are dropped when you
 leave them. Server record cap is 48 000 chars because Arabic text is ~2.7× bigger once encrypted + base64.
 
+## Calendar page and categories
+`/calendar` (`src/app/(dashboard)/calendar/page.tsx`): month grid (Sunday first), dots by priority, tap a day → its tasks (due date, or the
+reminder's local day when there is no due date), tick them, edit them, or add one pre-dated (`TaskModal defaultDueDate`). Phone bottom nav:
+Dashboard · Calendar · Notes · Habits · Settings (Analytics and Capture are `desktopOnly`; Settings links to both).
+Categories are a closed list repeated in TaskModal, FilterBar, TaskCard, TaskPreviewChips, CategoryChart and `task-parser.ts` — adding one
+means touching all of them plus `types/index.ts` and the Arabic dictionary. `clearance` = **فسح** (`#clearance`, `#فسح`, `#فسحة`, `#تخليص`).
+
 ## Backup
 
 Settings → Export/Import (`src/lib/backup.ts`): JSON with tasks/tags/habits/completions

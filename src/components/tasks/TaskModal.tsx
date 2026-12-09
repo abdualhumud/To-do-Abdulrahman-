@@ -14,16 +14,18 @@ import { defaultChannels, fromLocalInput, toLocalInput } from "@/lib/reminders";
 
 interface TaskModalProps {
   task?: Task | null;
+  /** Pre-fills the due date of a NEW task (used by the calendar). */
+  defaultDueDate?: string;
   onClose: () => void;
 }
 
 const PRIORITIES: Priority[] = ["low", "medium", "high", "urgent"];
-const CATEGORIES: Category[] = ["work", "personal", "health", "learning", "finance", "social", "other"];
+const CATEGORIES: Category[] = ["work", "personal", "health", "learning", "finance", "social", "clearance", "other"];
 
 const PRIORITY_LABELS: Record<Priority, string> = { low: "Low", medium: "Medium", high: "High", urgent: "Urgent" };
 const CATEGORY_LABELS: Record<Category, string> = {
   work: "Work", personal: "Personal", health: "Health", learning: "Learning",
-  finance: "Finance", social: "Social", other: "Other",
+  finance: "Finance", social: "Social", clearance: "Clearance", other: "Other",
 };
 const STATUS_LABELS: Record<string, string> = {
   pending: "Pending", in_progress: "In progress", completed: "Completed", cancelled: "Cancelled",
@@ -38,7 +40,7 @@ const PRIORITY_COLORS: Record<Priority, string> = {
 
 const TAG_COLORS = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#22c55e"];
 
-export function TaskModal({ task, onClose }: TaskModalProps) {
+export function TaskModal({ task, defaultDueDate, onClose }: TaskModalProps) {
   const t = useT();
   const { createTask, updateTask, tags, createTag } = useTaskStore();
   const [loading, setLoading] = useState(false);
@@ -47,7 +49,7 @@ export function TaskModal({ task, onClose }: TaskModalProps) {
   const [priority, setPriority] = useState<Priority>(task?.priority || "medium");
   const [category, setCategory] = useState<Category>(task?.category || "personal");
   const [status, setStatus] = useState(task?.status || "pending");
-  const [dueDate, setDueDate] = useState(task?.due_date || "");
+  const [dueDate, setDueDate] = useState(task?.due_date || defaultDueDate || "");
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>(task?.tags?.map((t) => t.id) || []);
   const [newTagName, setNewTagName] = useState("");
   const [newTagColor, setNewTagColor] = useState(TAG_COLORS[0]);
