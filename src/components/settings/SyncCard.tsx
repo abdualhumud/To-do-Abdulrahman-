@@ -16,7 +16,7 @@ export function SyncCard() {
   const [link] = useState(() => (typeof window === "undefined" ? null : /^#join=([A-Za-z0-9-]+)$/.exec(window.location.hash)));
   const [serverInput, setServer] = useState<string | null>(null);
   const [code, setCode] = useState(link ? link[1] : "");
-  const server = serverInput ?? (telegram?.mode === "server" ? telegram.serverUrl : "");
+  const server = serverInput ?? (telegram?.mode === "server" ? telegram.serverUrl : (process.env.NEXT_PUBLIC_DEFAULT_BOT_SERVER ?? ""));
   const [busy, setBusy] = useState(false);
   const [pair, setPair] = useState<{ display: string; until: number } | null>(null);
   const [now, setNow] = useState(() => Date.now());

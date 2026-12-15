@@ -51,6 +51,8 @@ jobs:
         env:
           # Extra bot-server origins for the Content-Security-Policy, e.g. https://bot.example.com
           NEXT_PUBLIC_BOT_ORIGINS: ${{ vars.BOT_ORIGINS }}
+          # Pre-fills the server address in Settings so nobody has to type it (override with the repo variable DEFAULT_BOT_SERVER)
+          NEXT_PUBLIC_DEFAULT_BOT_SERVER: ${{ vars.DEFAULT_BOT_SERVER || 'https://taskflow-bot.ngd739.workers.dev' }}
         run: npm run build
 
       - name: Upload Pages artifact

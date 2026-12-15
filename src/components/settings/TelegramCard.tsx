@@ -22,7 +22,7 @@ export function TelegramCard() {
   const config = useTelegramConfig();
   const status = useTelegramStatus();
   const [token, setToken] = useState("");
-  const [serverUrl, setServerUrl] = useState("");
+  const [serverUrl, setServerUrl] = useState(process.env.NEXT_PUBLIC_DEFAULT_BOT_SERVER ?? "");
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
   const [diag, setDiag] = useState<DiagStep[] | null>(null);
