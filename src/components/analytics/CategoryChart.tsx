@@ -20,7 +20,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   learning: "Learning",
   finance: "Finance",
   social: "Social",
-  clearance: "Clearance",
+  clearance: "Faseh",
   other: "Other",
 };
 const CATEGORIES = ["work", "personal", "health", "learning", "finance", "social", "clearance", "other"];

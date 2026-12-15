@@ -22,7 +22,7 @@ export const MAX_TASKS_PER_BATCH = 100;
 
 const CATEGORIES: Record<string, Category> = {
   work: "work", personal: "personal", health: "health", learning: "learning",
-  finance: "finance", social: "social", clearance: "clearance", other: "other",
+  finance: "finance", social: "social", clearance: "clearance", faseh: "clearance", other: "other",
   "عمل": "work", "شغل": "work", "شخصي": "personal", "صحة": "health", "تعلم": "learning",
   "دراسة": "learning", "مالية": "finance", "مال": "finance", "اجتماعي": "social", "فسح": "clearance", "فسحة": "clearance", "الفسح": "clearance", "تخليص": "clearance",
   "أخرى": "other", "اخرى": "other",
@@ -32,6 +32,8 @@ const PRIORITIES: Record<string, Priority> = {
   low: "low", medium: "medium", high: "high", urgent: "urgent",
   "منخفض": "low", "عادي": "medium", "متوسط": "medium", "مهم": "high",
   "عالي": "high", "عاجل": "urgent", "طارئ": "urgent",
+  // the labels the app itself shows in Arabic
+  "منخفضة": "low", "متوسطة": "medium", "عالية": "high", "عاجلة": "urgent",
 };
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";

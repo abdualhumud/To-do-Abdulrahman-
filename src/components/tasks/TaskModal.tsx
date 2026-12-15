@@ -25,7 +25,7 @@ const CATEGORIES: Category[] = ["work", "personal", "health", "learning", "finan
 const PRIORITY_LABELS: Record<Priority, string> = { low: "Low", medium: "Medium", high: "High", urgent: "Urgent" };
 const CATEGORY_LABELS: Record<Category, string> = {
   work: "Work", personal: "Personal", health: "Health", learning: "Learning",
-  finance: "Finance", social: "Social", clearance: "Clearance", other: "Other",
+  finance: "Finance", social: "Social", clearance: "Faseh", other: "Other",
 };
 const STATUS_LABELS: Record<string, string> = {
   pending: "Pending", in_progress: "In progress", completed: "Completed", cancelled: "Cancelled",

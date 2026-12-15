@@ -21,7 +21,7 @@ const PRIORITY_LABEL: Record<string, string> = {
 const CATEGORY_LABEL: Record<string, string> = {
   all: "All Categories", work: "💼 Work", personal: "👤 Personal",
   health: "💪 Health", learning: "📚 Learning", finance: "💰 Finance",
-  social: "🤝 Social", clearance: "🛂 Clearance", other: "📌 Other",
+  social: "🤝 Social", clearance: "🛂 Faseh", other: "📌 Other",
 };
 
 function FilterSelect({

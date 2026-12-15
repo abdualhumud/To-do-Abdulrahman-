@@ -17,7 +17,7 @@ import { REPEAT_LABELS } from "../../../telegram-bot/lib/recurrence";
 
 const CATEGORY_LABELS: Record<string, string> = {
   work: "Work", personal: "Personal", health: "Health", learning: "Learning",
-  finance: "Finance", social: "Social", clearance: "Clearance", other: "Other",
+  finance: "Finance", social: "Social", clearance: "Faseh", other: "Other",
 };
 
 const PRIORITY_CONFIG = {

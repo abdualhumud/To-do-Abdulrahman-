@@ -244,7 +244,7 @@ leave them. Server record cap is 48 000 chars because Arabic text is ~2.7× bigg
 reminder's local day when there is no due date), tick them, edit them, or add one pre-dated (`TaskModal defaultDueDate`). Phone bottom nav:
 Dashboard · Calendar · Notes · Habits · Settings (Analytics and Capture are `desktopOnly`; Settings links to both).
 Categories are a closed list repeated in TaskModal, FilterBar, TaskCard, TaskPreviewChips, CategoryChart and `task-parser.ts` — adding one
-means touching all of them plus `types/index.ts` and the Arabic dictionary. `clearance` = **فسح** (`#clearance`, `#فسح`, `#فسحة`, `#تخليص`).
+means touching all of them plus `types/index.ts` and the Arabic dictionary. `clearance` = **فسح** (shown as "Faseh") (`#faseh`, `#clearance`, `#فسح`, `#فسحة`, `#تخليص`).
 
 ## Backup
 

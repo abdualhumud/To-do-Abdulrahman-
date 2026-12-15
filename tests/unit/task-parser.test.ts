@@ -101,7 +101,13 @@ test("dates are local calendar days, never UTC", () => {
 });
 
 test("the Clearance (فسح) category is understood in English and Arabic", () => {
-  for (const word of ["clearance", "Clearance", "فسح", "فسحة", "تخليص"]) assert.equal(parseCategory(word), "clearance", word);
+  for (const word of ["clearance", "Faseh", "faseh", "فسح", "فسحة", "تخليص"]) assert.equal(parseCategory(word), "clearance", word);
   assert.equal(parseTaskLine("Renew permit #clearance")?.category, "clearance");
   assert.equal(parseTaskLine("تخليص الشحنة #فسح")?.category, "clearance");
+});
+
+test("Arabic priority labels as the app shows them (feminine forms) are understood", () => {
+  assert.equal(parseTaskLine("تقرير !عالية")?.priority, "high");
+  assert.equal(parseTaskLine("تقرير !عاجلة")?.priority, "urgent");
+  assert.equal(parseTaskLine("تقرير !منخفضة")?.priority, "low");
 });
