@@ -7,7 +7,7 @@ the browser (no account, no database) and is deployed as a static site to GitHub
 
 ## Features
 
-- **Tasks** — priorities, categories, tags, due dates, subtasks, filters, drag-and-drop ordering.
+- **Tasks** — priorities, categories (incl. Faseh / فسح), tags, due dates, subtasks, filters, drag-and-drop ordering.
 - **Add tasks from anywhere** — Quick add with a live preview, paste a list from Notes/Reminders,
   Apple Shortcuts / Siri / bookmarklet links (`?add=…`), and Telegram. Dates, `#category` and
   `!priority` are understood in English and Arabic. See the in-app **Capture** page.
@@ -18,6 +18,9 @@ the browser (no account, no database) and is deployed as a static site to GitHub
 - **Sync across devices** — the same tasks on phone and computer, end-to-end encrypted (the server stores only ciphertext).
   Add a device with a one-time code in **Settings → Sync across devices**.
 - **Apple Calendar & Outlook** — add any task as an event (.ics / Outlook link) or subscribe to a live calendar feed.
+- **Calendar** — a month view of your tasks; tap a day to see, tick or add its tasks.
+- **Notes** — an Apple-Notes-style notebook (pin, colour, search) that syncs between devices.
+- **Arabic and English**, right-to-left layout, built to feel native on iPhone (safe areas, bottom sheets, Home-Screen app).
 - **Habits, Pomodoro, analytics**, light/dark theme.
 - **Private by design** — data is stored encrypted in your browser; export/import a JSON backup in
   Settings.

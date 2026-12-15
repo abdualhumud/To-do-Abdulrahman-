@@ -69,7 +69,7 @@ that alias. Zod v4: use `z.ZodSafeParseSuccess<T>` (not `z.SafeParseSuccess`).
 All entry points share one parser: `src/lib/task-parser.ts` (pure, EN + AR, unit-testable with
 `node --experimental-strip-types`).
 
-- Syntax: `#category` `!priority` (English or Arabic words) + date words (today, tomorrow,
+- Syntax: `#category` `!priority` (English or Arabic words, incl. the labels the app shows: `!عالية` `!عاجلة` `!منخفضة` `!متوسطة`) + date words (today, tomorrow,
   Friday, next week, in 3 days, 2026-12-31, اليوم، بكرة، بعد غد، الخميس، بعد ٣ أيام …). Times
   are deliberately left in the title (there is no time field in the UI). Unknown `#123` stays.
 - Note: `\b` doesn't work for Arabic — the parser uses `(?<![\p{L}\p{N}])…(?![\p{L}\p{N}])`.
@@ -83,6 +83,7 @@ All entry points share one parser: `src/lib/task-parser.ts` (pure, EN + AR, unit
   bookmarklets call. `/capture` page documents the recipes with copyable links.
 - `createTasks()` in the task store builds on the **persisted** list, so a capture fired right
   after page load can't overwrite existing tasks.
+- **Bulk import without UI**: a capture link can carry a whole list (one task per line, `#category !priority`, repeats like `كل اثنين`), e.g. when migrating from Google Tasks; max 100 lines, tapping it twice duplicates the tasks.
 - iOS caveat (documented on the page): a Home-Screen web app has storage separate from Safari —
   Shortcuts opens Safari, so use the site in Safari.
 
@@ -194,7 +195,7 @@ can't send headers) → `webcal://` for Apple, "Subscribe from web" for Outlook;
 can take hours. The feed is built from the synced copy, so it needs the opt-in sync.
 
 **Server env**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, storage (Durable Object or Upstash), optional `CRON_SECRET`,
-`RESEND_API_KEY`, `REMINDER_EMAIL_TO`, `EMAIL_FROM`, `APP_ORIGIN`. Nothing here has run against real Vercel/
+`RESEND_API_KEY`, `REMINDER_EMAIL_TO`, `EMAIL_FROM`, `APP_ORIGIN`, `OWNER_CHAT_ID` (pins the single owner chat), `MAX_VAULTS` (sync vaults, default 5). Nothing here has run against real Vercel/
 Resend/push services (sandbox can't reach them): unit tests use fakes (`tests/unit/helpers/fakes.ts`), the SW
 is tested in a `vm` sandbox, and `reminders.e2e.js` drives the whole flow with a controllable clock
 (`/__cron?shiftMinutes=` shifts `Date.now()` for one cron call; Playwright `page.clock` for in-app alerts).
@@ -211,6 +212,7 @@ Opt-in (Settings → Sync across devices). Needs the bot server (Worker/Vercel);
   a fresh hybrid-logical-clock stamp; highest `(u,dev)` wins (server enforces it too); deletes are tombstones (`{__del:true}`).
   Remote never overwrites an unpushed local edit (clock is advanced past every stamp seen first). `sync-engine.ts` runs one
   round (push ≤200, pull pages of 300) against any `Transport`/`Host`, so unit tests drive the real server handlers.
+- **Creating a vault** needs the Telegram inbox key of a *linked* chat as Bearer (owner proof), so the app requires Telegram server mode on the same server first; joining a vault needs only the pairing code.
 - **Server layout**: `sv:V:auth` sha256(token), `sv:V:seq`, `sv:V:i:<key>`, zset `sv:V:log`, `svcount` capped by `MAX_VAULTS` (default 5).
 - **Runtime** (`sync.ts`): push ~1 s after an edit (only when something is unsynced), poll 20 s while visible, on focus/online;
   Web Lock `tf-sync` across tabs. `user_id` is excluded from signatures and re-set per device on apply.
@@ -248,7 +250,7 @@ means touching all of them plus `types/index.ts` and the Arabic dictionary. `cle
 
 ## Backup
 
-Settings → Export/Import (`src/lib/backup.ts`): JSON with tasks/tags/habits/completions
+Settings → Export/Import (`src/lib/backup.ts`): JSON with tasks/tags/habits/completions/notes
 (no token, no profile). Import validates each item and **merges by id** (existing wins).
 
 ---
@@ -335,10 +337,13 @@ src/
     (dashboard)/layout.tsx      Gate on useLocalUser().ready, mounts <AppBootstrap/>
       dashboard/                Stats, quick-add (+preview), filters, import, Pomodoro, tasks
       capture/                  "Add tasks from anywhere" guide (Shortcuts, Notes, Siri…)
-      habits/ analytics/ settings/   Settings = profile, theme, Telegram, backup
+      habits/ analytics/ settings/   Settings = profile, theme, language, sync, Telegram, reminders, backup
+      notes/                    Apple-Notes-style notebook (synced)
+      calendar/                 Month grid + per-day tasks
   components/
     capture/                    ImportTasksModal, TaskPreviewChips
-    settings/                   TelegramCard, RemindersCard, BackupCard
+    settings/                   TelegramCard, RemindersCard, BackupCard, SyncCard, LanguageCard
+    notes/ layout/              NoteEditor · Sidebar, Header, LanguageToggle
     tasks/                      …ReminderFields (modal), CalendarSheet
     providers/                  ThemeProvider, AppBootstrap (load data, capture, Telegram poll)
     layout/ tasks/ analytics/ dashboard/ habits/ pomodoro/
@@ -347,11 +352,14 @@ src/
     use-local-store.ts          useLocalUser / useTelegramConfig hooks
     task-parser.ts              EN/AR text → task fields
     capture.ts  telegram.ts  backup.ts  utils.ts
+    i18n.ts + i18n/ar/*.ts      en/ar strings, dates, RTL helpers
+    notes.ts  refresh.ts        notes store helpers; re-read stores after sync
     reminders.ts  reminder-fields.ts  calendar.ts  push.ts   (sync/in-app alerts, text→reminder, .ics/Outlook/feed, Web Push)
   store/                        Zustand: useTaskStore (createTasks, merge-safe reorder), useHabitStore
 cloudflare/                     Cloudflare Worker host: wrangler.toml, src/index.ts (fetch + cron), src/store.ts (Durable Object)
 telegram-bot/                   Host-neutral bot server (+ Vercel wrappers): api/{webhook,pair,inbox,status,setup,reminders,push,cron,feed}.ts
                                 + lib/{core,infra,routes,reminders,redis-engine,webpush,recurrence,ics}.ts (recurrence/ics are also imported by the app)
 src/lib/sync*.ts                multi-device sync (crypto, core, engine, runtime, status)
+public/                         manifest.webmanifest, app icons, sw.js (push)
 tests/unit, tests/e2e           node:test suites (CI) and Playwright suites (manual)
 ```
