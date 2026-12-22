@@ -79,8 +79,14 @@ jobs:
           URL=$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
           echo "Worker URL: $URL"
           if [ -n "$URL" ] && [ -n "$TELEGRAM_WEBHOOK_SECRET" ]; then
-            curl --fail --silent --show-error --max-time 30 "$URL/api/setup" -H "Authorization: Bearer $TELEGRAM_WEBHOOK_SECRET"
+            # a freshly created secrets version can take a few seconds to reach every edge, so retry
+            ok=0
+            for i in 1 2 3 4 5 6 7 8; do
+              if curl --fail --silent --show-error --max-time 30 "$URL/api/setup" -H "Authorization: Bearer $TELEGRAM_WEBHOOK_SECRET"; then ok=1; break; fi
+              echo " (attempt $i failed, retrying)"; sleep 6
+            done
             echo
+            [ "$ok" = 1 ] || exit 1
             curl --fail --silent --show-error --max-time 30 "$URL/api/status"
             echo
           fi
