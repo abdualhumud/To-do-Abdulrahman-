@@ -9,7 +9,7 @@ import { useSyncStatus } from "@/lib/sync-status";
 import { fmtDate, useT } from "@/lib/i18n";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import toast from "react-hot-toast";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { localUser, type LocalUser } from "@/lib/local-store";
 import { useTaskStore } from "@/store/useTaskStore";
 
@@ -41,6 +41,12 @@ export function Header({ user }: HeaderProps) {
   const syncStatus = useSyncStatus();
 
   const pageTitle = Object.entries(PAGE_TITLES).find(([k]) => pathname === k || pathname.startsWith(k + "/"))?.[1] ?? "TaskFlow";
+
+  // one distinct, translated title per page (browser tabs, history, screen readers)
+  const titleText = `${t(pageTitle)} · TaskFlow`;
+  useEffect(() => {
+    document.title = titleText;
+  }, [titleText]);
 
   function handleLogout() {
     setShowUserMenu(false);

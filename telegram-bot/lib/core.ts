@@ -231,10 +231,12 @@ export async function handleStatus(env: Env, method: string, headers: Record<str
 }
 
 /** GET /api/setup?key=<TELEGRAM_WEBHOOK_SECRET> → registers this deployment as the bot's webhook. */
-export async function handleSetup(env: Env, query: Record<string, string | undefined>, host: string): Promise<Result> {
+export async function handleSetup(env: Env, query: Record<string, string | undefined>, host: string, headers: Record<string, string | undefined> = {}): Promise<Result> {
   const problem = missingConfig(env);
   if (problem) return { status: 500, body: { ok: false, error: problem } };
-  if (!query.key || !safeEqual(query.key, env.secret)) return { status: 401, body: { ok: false, error: "Add ?key=<your TELEGRAM_WEBHOOK_SECRET>" } };
+  // Prefer the Authorization header (URLs end up in logs); ?key= stays for opening the link by hand.
+  const given = /^Bearer\s+(\S+)$/.exec(headers.authorization ?? "")?.[1] ?? query.key ?? "";
+  if (!given || !safeEqual(given, env.secret)) return { status: 401, body: { ok: false, error: "Add ?key=<your TELEGRAM_WEBHOOK_SECRET> or an Authorization: Bearer header" } };
   await tg(env, "setWebhook", {
     url: `https://${host}/api/webhook`,
     secret_token: env.secret,

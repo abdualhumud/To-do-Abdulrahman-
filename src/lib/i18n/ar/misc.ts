@@ -69,5 +69,8 @@ const ar: Record<string, string> = {
   "No tasks": "لا توجد مهام",
   "Nothing planned for this day. Tap New Task to add one.": "لا شيء مخطط لهذا اليوم. اضغط «مهمة جديدة» لإضافة مهمة.",
   "Charts of your progress": "رسوم بيانية لتقدمك",
+  "Page not found": "الصفحة غير موجودة",
+  "This page doesn't exist or was moved.": "هذه الصفحة غير موجودة أو تم نقلها.",
+  "Back to TaskFlow": "العودة إلى TaskFlow",
 };
 export default ar;

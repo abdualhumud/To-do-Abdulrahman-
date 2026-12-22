@@ -65,7 +65,7 @@ export function HabitCard({ habit, onEdit }: HabitCardProps) {
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="font-semibold text-base-fg">{habit.title}</h3>
+              <h2 className="font-semibold text-base-fg">{habit.title}</h2>
               {habit.description && (
                 <p className="text-xs text-secondary-fg mt-0.5">{habit.description}</p>
               )}

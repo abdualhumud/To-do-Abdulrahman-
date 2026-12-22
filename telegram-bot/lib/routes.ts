@@ -26,7 +26,7 @@ export async function route(name: string, c: RouteCtx): Promise<Result | null> {
     case "pair": return handlePair(c.env, c.method, c.body, c.headers);
     case "inbox": return handleInbox(c.env, c.method, c.headers, c.body);
     case "status": return handleStatus(c.env, c.method, c.headers);
-    case "setup": return handleSetup(c.env, c.query, c.host);
+    case "setup": return handleSetup(c.env, c.query, c.host, c.headers);
     case "reminders": return handleReminders(c.env, c.method, c.headers, c.query, c.body, c.now, c.deps);
     case "push": return handlePush(c.env, c.method, c.headers, c.body);
     case "sync": return handleSync(c.env, c.method, c.headers, c.query, c.body);

@@ -39,7 +39,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-base flex items-center justify-center p-6">
+    <main className="min-h-screen bg-base flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         <div className="flex items-center gap-2 justify-center mb-8">
           <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
@@ -106,6 +106,6 @@ export default function RegisterPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Apply the saved language (lang + RTL) before first paint so there is no flash. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var l=localStorage.getItem("tf_lang");if(!l)l=/^ar\\b/i.test(navigator.language)?"ar":"en";var d=document.documentElement;d.lang=l;d.dir=l==="ar"?"rtl":"ltr"}catch(e){}`,
+            __html: `if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location}catch(e){}}try{var l=localStorage.getItem("tf_lang");if(!l)l=/^ar\\b/i.test(navigator.language)?"ar":"en";var d=document.documentElement;d.lang=l;d.dir=l==="ar"?"rtl":"ltr"}catch(e){}`,
           }}
         />
       </head>

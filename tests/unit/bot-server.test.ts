@@ -204,3 +204,17 @@ test("OWNER_CHAT_ID pins the server to one chat from the start", async () => {
   await handleWebhook(pinned, { "x-telegram-bot-api-secret-token": SECRET }, { update_id: updateId++, message: { message_id: 1, from: { id: 821 }, chat: { id: 821, type: "private" }, text: "/link " + code } });
   assert.ok(said(821, /private/));
 });
+
+test("setup accepts the secret as a Bearer header (not only ?key=) and rejects wrong ones", async () => {
+  assert.equal((await handleSetup(env, {}, "x.workers.dev", { authorization: "Bearer wrong" })).status, 401);
+  assert.equal((await handleSetup(env, {}, "x.workers.dev", {})).status, 401);
+  assert.equal((await handleSetup(env, {}, "x.workers.dev", { authorization: `Bearer ${SECRET}` })).status, 200);
+});
+
+test("every API response carries hardening headers", async () => {
+  const r = await handleStatus(env, "GET", fresh());
+  assert.equal(r.headers?.["X-Content-Type-Options"], "nosniff");
+  assert.equal(r.headers?.["Cache-Control"], "no-store");
+  assert.match(String(r.headers?.["Content-Security-Policy"]), /frame-ancestors 'none'/);
+  assert.match(String(r.headers?.["Strict-Transport-Security"]), /max-age=\d+/);
+});

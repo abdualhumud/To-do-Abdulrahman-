@@ -299,6 +299,13 @@ Settings → Export/Import (`src/lib/backup.ts`): JSON with tasks/tags/habits/co
   origin (never the owner's email); `appUrl` in messages must start with `APP_ORIGIN`. Sync stamps may not be >1 day ahead.
   Deploy note: servers linked before the owner lock claim ownership for the chat that messages the bot first — set `OWNER_CHAT_ID`
   to pin it. Join links carry only the code (never the server address). Undecryptable local data is copied to `<key>.undecryptable`.
+- **Second sweep (Dec 2026)**: axe-core scan of every page × light/dark × EN/AR at 390px = 0 findings (keep it that way: primary
+  `#4f46e5`, light danger/warning/success are the darker AA shades, dark `--muted-fg` lifted; never put text on a forced `bg-white`).
+  API responses carry `nosniff`, `no-store`, `no-referrer`, a `default-src 'none'; frame-ancestors 'none'` CSP and HSTS (`cors()` in infra.ts).
+  The site CSP also closes frame/media/worker/manifest sources; a head script blanks and breaks out of any frame (meta CSP cannot do
+  `frame-ancestors`). `/api/setup` takes the secret as a Bearer header (the deploy workflow does); `?key=` is only for opening it by hand.
+  `.github/dependabot.yml` (npm ×2 + actions) and `codeql.yml` exist; workflow actions are still tagged, not SHA-pinned.
+  Every page sets `document.title`; unknown URLs show the localized `not-found.tsx`.
 - Never paste PATs/bot tokens into chats — rotate any that were.
 
 ## How to verify (do this, don't trust the type checker)

@@ -66,7 +66,7 @@ export default function HabitsPage() {
           <div className="w-16 h-16 bg-orange-100 dark:bg-orange-900/20 rounded-2xl flex items-center justify-center mb-4 text-3xl">
             🔥
           </div>
-          <h3 className="font-semibold text-base-fg mb-1">{t("No habits yet")}</h3>
+          <h2 className="font-semibold text-base-fg mb-1">{t("No habits yet")}</h2>
           <p className="text-secondary-fg text-sm mb-4">{t("Start building powerful daily routines")}</p>
           <button onClick={() => setShowModal(true)} className="btn-primary">
             <Plus className="w-4 h-4" /> {t("Create your first habit")}

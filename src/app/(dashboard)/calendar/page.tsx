@@ -99,7 +99,7 @@ export default function CalendarPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-1" role="grid">
+        <div className="grid grid-cols-7 gap-1" role="group" aria-label={monthTitle}>
           {cells.map(({ date, key, inMonth }) => {
             const list = byDay.get(key) ?? [];
             const open = list.filter((x) => x.status !== "completed" && x.status !== "cancelled");
@@ -108,20 +108,18 @@ export default function CalendarPage() {
             return (
               <button
                 key={key}
-                role="gridcell"
                 onClick={() => {
                   setSelected(key);
                   if (!inMonth) setCursor(new Date(date.getFullYear(), date.getMonth(), 1));
                 }}
                 aria-label={`${fmtDate(date, { weekday: "long", day: "numeric", month: "long" }, lang)}${list.length ? ` — ${count(list.length)}` : ""}`}
-                aria-selected={isSel}
+                aria-pressed={isSel}
                 className={cn(
                   "relative aspect-square md:aspect-[4/3] min-h-[46px] rounded-xl flex flex-col items-center justify-start pt-1.5 gap-1 transition-colors border",
                   isSel ? "border-primary bg-accent" : "border-transparent hover:bg-secondary",
-                  !inMonth && "opacity-40",
                 )}
               >
-                <span className={cn("w-7 h-7 rounded-full flex items-center justify-center text-sm font-medium tabular-nums", key === today ? "bg-primary text-primary-fg" : "text-base-fg")}>
+                <span className={cn("w-7 h-7 rounded-full flex items-center justify-center text-sm font-medium tabular-nums", key === today ? "bg-primary text-primary-fg" : inMonth ? "text-base-fg" : "text-muted-fg")}>
                   {date.getDate()}
                 </span>
                 {list.length > 0 && (

@@ -164,6 +164,13 @@ export async function isLinkedKey(env: Env, key: string): Promise<boolean> {
 
 export function cors(env: Env): Record<string, string> {
   return {
+    // API hardening: never sniffed, never cached by shared caches, never framed, https only
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Cross-Origin-Resource-Policy": "cross-origin",
     "Access-Control-Allow-Origin": env.appOrigin,
     "Access-Control-Allow-Headers": "authorization, content-type",
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",

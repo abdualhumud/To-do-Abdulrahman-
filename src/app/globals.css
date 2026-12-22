@@ -26,7 +26,7 @@
     --bg: 248 250 252;
     --fg: 15 23 42;
     --card: 255 255 255;
-    --primary: 99 102 241;
+    --primary: 79 70 229;
     --primary-fg: 255 255 255;
     --secondary: 241 245 249;
     --secondary-fg: 71 85 105;
@@ -35,9 +35,9 @@
     --accent: 238 242 255;
     --accent-fg: 67 56 202;
     --border: 226 232 240;
-    --danger: 239 68 68;
-    --warning: 245 158 11;
-    --success: 34 197 94;
+    --danger: 220 38 38;
+    --warning: 180 83 9;
+    --success: 21 128 61;
     --shadow: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
     --shadow-md: 0 4px 16px rgba(15,23,42,0.10), 0 2px 4px rgba(15,23,42,0.06);
     --shadow-lg: 0 8px 32px rgba(15,23,42,0.12), 0 4px 8px rgba(15,23,42,0.08);
@@ -52,7 +52,7 @@
     --secondary: 30 30 50;
     --secondary-fg: 148 163 184;
     --muted: 18 18 30;
-    --muted-fg: 100 116 139;
+    --muted-fg: 140 152 172;
     --accent: 30 27 75;
     --accent-fg: 165 180 252;
     --border: 30 41 59;

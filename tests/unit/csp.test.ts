@@ -24,3 +24,9 @@ test("the rest of the policy is unchanged", () => {
   const csp = buildCsp();
   for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "upgrade-insecure-requests"]) assert.ok(csp.includes(d), d);
 });
+
+test("the CSP closes every fetch/embed channel the app does not use", () => {
+  const csp = buildCsp();
+  for (const d of ["object-src 'none'", "frame-src 'none'", "media-src 'none'", "worker-src 'self'", "base-uri 'self'", "form-action 'self'"]) assert.ok(csp.includes(d), d);
+  assert.ok(!csp.includes("avatars.githubusercontent.com"));
+});

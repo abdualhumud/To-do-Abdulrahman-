@@ -23,6 +23,7 @@ export default function LandingPage() {
         </div>
       </nav>
 
+      <main>
       <section className="pt-32 pb-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-accent text-accent-fg text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
@@ -72,11 +73,13 @@ export default function LandingPage() {
         <div className="max-w-3xl mx-auto rounded-2xl p-12 text-center" style={{ background: "linear-gradient(135deg, rgb(var(--primary)), rgb(var(--accent-fg)))" }}>
           <h2 className="text-3xl font-bold text-white mb-4">{t("Ready to transform your productivity?")}</h2>
           <p className="text-white/80 mb-8">{t("No account, no tracking — everything is saved privately in your browser.")}</p>
-          <Link href="/register" className="inline-flex items-center gap-2 bg-white font-bold px-8 py-3.5 rounded-xl hover:opacity-90 transition-opacity" style={{ color: "rgb(var(--primary))" }}>
+          <Link href="/register" className="inline-flex items-center gap-2 bg-card font-bold px-8 py-3.5 rounded-xl hover:opacity-90 transition-opacity" style={{ color: "rgb(var(--primary))" }}>
             {t("Get Started — It's Free")}
           </Link>
         </div>
       </section>
+
+      </main>
 
       <footer className="border-t border-base py-8 text-center text-secondary-fg text-sm">
         © {new Date().getFullYear()} TaskFlow. {t("Built for productivity.")}

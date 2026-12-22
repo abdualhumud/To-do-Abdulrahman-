@@ -79,7 +79,7 @@ jobs:
           URL=$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
           echo "Worker URL: $URL"
           if [ -n "$URL" ] && [ -n "$TELEGRAM_WEBHOOK_SECRET" ]; then
-            curl --fail --silent --show-error --max-time 30 -G "$URL/api/setup" --data-urlencode "key=$TELEGRAM_WEBHOOK_SECRET"
+            curl --fail --silent --show-error --max-time 30 "$URL/api/setup" -H "Authorization: Bearer $TELEGRAM_WEBHOOK_SECRET"
             echo
             curl --fail --silent --show-error --max-time 30 "$URL/api/status"
             echo
